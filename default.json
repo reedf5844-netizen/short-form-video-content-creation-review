@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "require_audio": false,
+  "duration_s": null,
+  "aspect_ratio": null,
+  "max_peak_db": null,
+  "max_payoff_gap_s": null,
+  "require_motion_analysis": true
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "require_audio": true,
+  "duration_s": [
+    170,
+    190
+  ],
+  "aspect_ratio": [
+    16,
+    9
+  ],
+  "max_peak_db": -1.0,
+  "max_payoff_gap_s": 3.0,
+  "require_motion_analysis": true
+}
