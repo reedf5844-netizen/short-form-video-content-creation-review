@@ -1,5 +1,8 @@
 # Short-Form Video & Content Creation Review
 
+**English** | [简体中文](README.zh-CN.md)
+
+
 **Narrative Short-Film Review · Pleasure-Linked Memory and Reserved Viewing Time**
 
 An AI-assisted review skill, academic paper, and illustrated report for short-form video creators, social media producers, and narrative animation researchers. The materials examine how spatial composition, desire, action, ritual, and the timing of consequences can shape the decision to keep watching.
@@ -58,3 +61,7 @@ Short-form video, short videos, content creation, social media, self media, digi
 ## Research approach
 
 The paper develops a testable account of event-level viewing decisions through a case analysis of an Ancient Egyptian narrative animation. The report traces six reference frames. The review gates distinguish visible evidence, interpretations, and measured audience responses.
+
+## Executable evidence constraints
+
+Use `audit.py` for opening and film approval. It scans media, binds samples to source hashes, checks policy limits and requires evidence and reviewer decisions. See [the execution guide](run.md) and [Chinese README](README.zh-CN.md). Run `python3 -m unittest test_audit -v` to test the implementation. Motion analysis requires OpenCV and NumPy alongside FFmpeg and FFprobe.
