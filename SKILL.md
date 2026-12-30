@@ -13,7 +13,7 @@ Use the [topic index](topics.md) to locate the companion paper, illustrated repo
 1. Record the candidate, version, stage and user constraints. Use the `egypt` profile for the Egyptian royal-ritual series and `general` for other narratives.
 2. Inspect the first complete spatial layout without captions or sound. Identify agents, authority, visible causal paths and costs. Record alternative readings. Restore sound and captions after this assessment.
 3. Distinguish planned cues, observed footage, interpretations and measured audience responses. Later evidence cannot establish what was visible earlier.
-4. Stop at the first failed gate. Mark missing evidence UNKNOWN and unreviewed gates PENDING. A complete set of passing records approves only the current stage. Do not repair an invalid premise by inventing new characters, objects or rules.
+4. For opening and film stages, run the evidence-bound [audit](run.md) using `audit.py`. Bind the source, policy, samples and reviewer observations. Resolve detector candidates. A structural check alone cannot approve media. Stop at the first failed gate. Mark missing evidence UNKNOWN and unreviewed gates PENDING. A complete set of passing records approves only the current stage. Do not repair an invalid premise by inventing new characters, objects or rules.
 5. For requested revisions, repeat review from the earliest affected gate. Preserve source footage and record rejected candidates.
 
 ## Stages

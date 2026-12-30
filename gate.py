@@ -5,11 +5,12 @@ import argparse, json, math, sys
 TOPICS={'#spatial-composition': 'S01 S02 S03', '#pleasure-linked-memory': 'M01 M02 M03', '#royal-authority-and-ritual': 'E01 E02', '#feedback-intensity': 'M04', '#half-second-feedback': 'B01 H01 H02 H03 H04 H05 H06', '#action-and-transitions': 'B02 H07 F03 F04 F05 F07', '#reserved-viewing-time': 'B03 F01 F02', '#cost-and-reversal': 'B04 F06', '#audience-testing': 'A01 A02 A03 A04'}
 STAGES=('idea','board','opening','film','audience')
 PROFILES=('general','egypt')
-TABLE=Path(__file__).resolve().parent/'gates.md'
+HERE=Path(__file__).resolve().parent
+TABLE=HERE.parent/'references'/'gates.md' if HERE.name=='scripts' else HERE/'gates.md'
 def need(cond,reason):
     if not cond: raise ValueError(reason)
 def nonempty(v):
-    return isinstance(v,str) and v.strip().lower() not in ('','...','…','review','review validation','review validation','todo','pass','review validation','n/a','-','review validation','review validation','review validation')
+    return isinstance(v,str) and v.strip().lower() not in ('','...','…','review','Invalid evidence or timing','Invalid evidence or timing','todo','pass','Invalid evidence or timing','n/a','-','Invalid evidence or timing','Invalid evidence or timing','Invalid evidence or timing')
 def number(x):
     return type(x) in (int,float) and math.isfinite(x)
 def registry():
@@ -58,7 +59,7 @@ def coverage(d,k):
         need(abs(end-dur)<0.00001,'Event table does not cover the entire film')
     if k in ('F02','F03','F05'):
         key={'F02':'change','F03':'motion','F05':'sound'}[k]
-        need(all(fields(e,key) for e in d['events']),'review validation'+key)
+        need(all(fields(e,key) for e in d['events']),'Missing event field: '+key)
     if k=='F04':
         ts=d.get('transitions')
         need(isinstance(ts,list) and (ts or nonempty(d.get('no_transition_reason'))),'Missing transitions or continuity explanation')
@@ -68,12 +69,12 @@ def coverage(d,k):
             prev=t['t']
     if k=='F07' and d.get('max_gap') is not None:
         gap=d['max_gap']
-        need(number(gap) and gap>0,'max_gap review validation')
+        need(number(gap) and gap>0,'max_gap must be positive')
         beats=[e['beat'] for e in d['events'] if e.get('beat') is not None]
-        need(beats,'review validation')
+        need(beats,'Invalid evidence or timing')
         pts=[0]+beats+[dur]
         largest=max(y-x for x,y in zip(pts,pts[1:]))
-        if largest>gap+0.00001:return ('FAIL','review validation%.3f review validation%.3f review'%(largest,gap))
+        if largest>gap+0.00001:return ('FAIL','Payoff gap %.3f exceeds limit %.3f seconds'%(largest,gap))
 def check(d):
     need(isinstance(d,dict) and fields(d,'version stage profile'),'Missing version or scope')
     expected=gates(d['stage'],d['profile'])
@@ -85,34 +86,34 @@ def check(d):
     if timed:need(number(d.get('duration')) and d['duration']>0,'Provide actual duration')
     for k,n in expected.items():
         r=rows[k]
-        need(isinstance(r,dict) and r.get('name')==n,k+' review validation')
-        need(r.get('tag',topics[k])==topics[k],k+' review validation')
+        need(isinstance(r,dict) and r.get('name')==n,k+': invalid or incomplete record')
+        need(r.get('tag',topics[k])==topics[k],k+': invalid or incomplete record')
         state=r.get('status')
-        need(state in ('PASS','FAIL','UNKNOWN','PENDING'),k+' review validation')
+        need(state in ('PASS','FAIL','UNKNOWN','PENDING'),k+': invalid or incomplete record')
         if state=='PENDING': return k,'PENDING','Next gate pending'
         if state=='UNKNOWN':
-            need(nonempty(r.get('reason')),k+' review validation')
+            need(nonempty(r.get('reason')),k+': invalid or incomplete record')
             return k,state,r['reason']
-        need(fields(r,'at fact reason'),k+' review validation')
+        need(fields(r,'at fact reason'),k+': invalid or incomplete record')
         if state=='FAIL':return k,state,r['reason']
         if k=='M04':
-            need(fields(r.get('factors'),'desire difficulty taboo_or_cost audiovisual'),k+' review validation')
+            need(fields(r.get('factors'),'desire difficulty taboo_or_cost audiovisual'),k+': invalid or incomplete record')
         if k in ('H01','H02','H03'):
             w=r.get('window')
-            need(interval(w,d['duration']),k+' review validation')
-            if w[0]>=0.5:return k,'FAIL','review validation'
+            need(interval(w,d['duration']),k+': invalid or incomplete record')
+            if w[0]>=0.5:return k,'FAIL','Invalid evidence or timing'
         if k=='H04':
             windows=[rows[j]['window'] for j in ('H01','H02','H03')]
             if max(w[0] for w in windows)>=min([.5]+[w[1] for w in windows]):
-                return k,'FAIL','review validation'
+                return k,'FAIL','Invalid evidence or timing'
         if k in ('H05','H06') and d['duration']+1e-6 < (3 if k=='H05' else 5):
-            return k,'UNKNOWN','review validation'
+            return k,'UNKNOWN','Invalid evidence or timing'
         if k.startswith('F'):
             issue=coverage(d,k)
             if issue:return k,*issue
         if k=='A02':
             a,b=r.get('joint'),r.get('total')
-            need(type(a) is int and type(b) is int and b>0 and 0<=a<=b,'review validation')
+            need(type(a) is int and type(b) is int and b>0 and 0<=a<=b,'Invalid evidence or timing')
     return None,'PASS','The current stage ledger passed structural validation'
 def unique(pairs):
     obj={}
