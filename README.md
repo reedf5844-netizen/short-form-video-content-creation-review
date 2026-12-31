@@ -6,6 +6,26 @@ An AI-assisted review skill for short-form video creators. The Ancient Egyptian 
 
 [English illustrated report (PDF)](reference-case-report.en.pdf) · [Chinese illustrated report (PDF)](reference-case-report.zh-CN.pdf) · [Timecoded case study](reference-case-study.md)
 
+## Latest skill release · Per-decision review
+
+[Download the complete shortfilm-gates skill](shortfilm-gates.zip) · [English workflow](decisions.en.md) · [Chinese execution rules](decisions.md) · [Selection rules](selection.md)
+
+The release implements 31 gates and 158 variable fields. General projects consider 123 production fields, the Egyptian profile adds 11 royal-power and ritual fields, and 24 audience fields require separate evidence.
+
+| Step | Execution |
+|---|---|
+| Each selection | Check the five axes and four feedback factors for every candidate. |
+| Each creation | Review space, memory, feedback, time and rhythm. |
+| Each revision | Check downstream effects and protect locked material. |
+| Active questions | Ask up to three independent questions per round. Defer dependent questions. |
+| Final review | Check the actual result for omissions and out-of-scope changes. |
+
+The host opens the interactive questions. The scripts validate records and stop unconfirmed operations. Explicit user instructions can proceed without another creative choice. Options contain concrete actions or wording without numbering, recommendations or combined answers.
+
+[Decision script](decisions.py) · [Material selection script](select_material.py) · [Regression tests](test_decisions.py)
+
+Extract the full ZIP to run the scripts with their matching gate registry and references. From the extracted skill directory run `python3 -B scripts/test_decisions.py`. Tests cover subtitle deletion, black-screen timing changes, missing replies, dependency handling and locked timing. The host must inspect the actual media.
+
 ## Full illustrated creative report · English edition
 
 ### 01 · Selection / Pleasure-linked memory
